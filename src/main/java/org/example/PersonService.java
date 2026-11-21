@@ -13,4 +13,10 @@ public class PersonService {
                         .thenComparing(new DateOfBirthComparator()))
                 .collect(Collectors.toList());
     }
+    public List<Person> fillterByMonth(List<Person> persons,int targetMonth) {
+        return
+                persons.stream()
+                        .filter(person -> person.getDateOfBirth().getMonthValue()==targetMonth)
+                        .collect(Collectors.toList());
+    }
 }

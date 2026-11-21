@@ -48,4 +48,22 @@ class PersonServiceTest {
         assertEquals(result,persons);
     }
 
+    @Test
+    void filterByMonthTest(){
+        PersonService personService = new PersonService();
+        List<Person> persons=new ArrayList<>();
+        List<Person> result=new ArrayList<>();
+        Person person1 = new Person("Andrei","Cornel", LocalDate.of(2002,1,1));
+        Person person2 = new Person("Andrei","Cornel", LocalDate.of(2007,4,25));
+        Person person3 = new Person("Bogdan","Mutu", LocalDate.of(2003,4,22));
+        persons.add(person1);
+        persons.add(person2);
+        persons.add(person3);
+
+        persons=personService.fillterByMonth(persons,4);
+        result.add(person2);
+        result.add(person3);
+        assertEquals(result,persons);
+    }
+
 }
